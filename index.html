@@ -691,17 +691,17 @@
       <div class="top-meta">
         <div class="badge-bar">
           <span class="badge live"><span class="live-dot"></span> IST Sync</span>
-          <span class="badge">Canonical v2026.11</span>
+          <span class="badge">Canonical v2026.12</span>
           <span class="badge">Chronotype: Bear / Solar</span>
         </div>
         <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);" id="full-date-display">
-          Thursday, Nov 20, 2026
+          Saturday, Dec 5, 2026
         </div>
       </div>
 
       <div class="title-area">
         <h1>Daily Master Schedule</h1>
-        <p>A precision energy-aligned circadian operating system. Balances P0 career execution, Wyzard SRE deep work, whole-food metabolic nutrition, and 8k step stamina.</p>
+        <p>A precision energy-aligned circadian operating system. Balances Dec 5–31 CKA sprint execution, Wyzard SRE deep work, whole-food metabolic nutrition and Anytime Fitness (Ambala) training.</p>
       </div>
     </header>
 
@@ -740,11 +740,11 @@
         <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-dim);">Ultradian Waveforms</span>
       </div>
       <div class="curve-visual">
-        <div class="curve-seg seg-peak" title="07:30–12:30 Peak Analytical">PEAK (DSA & SRE)</div>
-        <div class="curve-seg seg-trough" title="13:30–15:30 Trough">DIP (Shallow)</div>
-        <div class="curve-seg seg-rebound" title="16:00–18:00 Secondary Peak">REBOUND</div>
-        <div class="curve-seg seg-fitness" title="18:00–21:00 Physical & Build">STAMINA</div>
-        <div class="curve-seg seg-rest" title="21:30–07:00 Sleep">REST</div>
+        <div class="curve-seg seg-peak" title="07:30–12:30 Peak Analytical">PEAK (CKA & SRE)</div>
+        <div class="curve-seg seg-trough" title="13:30–16:30 Trough">DIP (Shallow)</div>
+        <div class="curve-seg seg-rebound" title="16:30–17:45 Secondary Peak">REBOUND</div>
+        <div class="curve-seg seg-fitness" title="17:45–19:45 Gym & Curfew">GYM+CURFEW</div>
+        <div class="curve-seg seg-rest" title="21:45–07:00 Sleep">REST</div>
       </div>
     </div>
 
@@ -825,17 +825,10 @@
           rule: "No phone/screens. Light mobility and airway clearing."
         },
         {
-          start: "07:30", end: "08:00", dur: "30m",
-          title: "P0: DSA Think Aloud Sprint",
+          start: "07:30", end: "09:00", dur: "90m",
+          title: "P0: CKA Lab Sprint (Dec 5–31) + Breakfast",
           tag: "P0 Career", type: "p0",
-          desc: "Python algorithmic models (William Fiset / Abdul Bari). Solve 1 core problem.",
-          rule: "Rule: Vocalize thought process out loud. Log to dsa-progress-tracker-2026-08."
-        },
-        {
-          start: "08:00", end: "09:00", dur: "60m",
-          title: "P0: CKA & K8s Internals + Breakfast",
-          tag: "P0 Career", type: "p0",
-          desc: "Mumshad CKA course / Linux namespaces & cgroups. High-protein breakfast (Paneer Cheela / Daliya Bowl ~25g P).",
+          desc: "Combined 90m morning CKA lab block (Mumshad + killer.sh + K8s/Linux internals; Python DSA resumes Jan 1, 2027). High-protein breakfast (Paneer Cheela / Daliya Bowl ~25g P).",
           rule: "Rule: 10-minute Feynman active recall test. No passive video watching."
         },
         {
@@ -874,39 +867,39 @@
           rule: "Cognitive error rate is highest here: avoid risky production migrations."
         },
         {
-          start: "16:30", end: "17:30", dur: "60m",
+          start: "16:30", end: "17:15", dur: "45m",
           title: "Secondary Peak: SRE Wrap-up & Tomorrow Prep",
           tag: "Deep Work", type: "deep",
           desc: "Rebound focus window. Merge clean PRs, verify canary metrics, stage tomorrow's priorities.",
           rule: "Close all active work loops to prevent Zeigarnik mental leakage."
         },
         {
-          start: "17:30", end: "18:00", dur: "30m",
-          title: "Communication Batch #2 & Warm Snack",
+          start: "17:15", end: "17:45", dur: "30m",
+          title: "Communication Batch #2 & Pre-Gym Warm Snack",
           tag: "Health", type: "health",
           desc: "Steamed warm moong sprouts chaat + adrak chai (~12g P). Final Slack/email clearance.",
-          rule: "Formal work shutdown. Close laptop work profiles."
+          rule: "Formal work shutdown before heading to the gym."
         },
         {
-          start: "18:00", end: "19:30", dur: "1.5h",
-          title: "Physical Stamina: 8k-10k Steps & Social Walk",
-          tag: "Health & Social", type: "health",
-          desc: "Essential for fat-loss (~800–1000 kcal net) and asthma airway conditioning. Outdoor brisk walk + prime phone time to call friends/family or listen to podcasts.",
-          rule: "Keep moving. Phone calls on speaker or headphones make 8k steps effortless."
+          start: "17:45", end: "19:00", dur: "75m",
+          title: "Physical Stamina: Anytime Fitness (Ambala)",
+          tag: "Health & Gym", type: "health",
+          desc: "4d/week controlled Strength + 20–25m low-impact Zone-2 cardio (incline walk, elliptical or bike); 2–3d/week Zone-2 + mobility/core.",
+          rule: "At 100 kg (~170 cm) with asthma, avoid high-impact jumping/running and ice-cold gym water."
         },
         {
-          start: "19:30", end: "20:00", dur: "30m",
+          start: "19:15", end: "19:45", dur: "30m",
           title: "Strict Early Dinner Curfew",
           tag: "Curfew", type: "curfew",
-          desc: "GERD-Asthma Axis Defense: Dinner completed by 7:30 PM (3 hours before sleep). Paneer Bhurji/Platter + Missi Roti + Lauki Soup (~30g P).",
-          rule: "Mandatory: No heavy or fried food. Zero eating after 8:00 PM."
+          desc: "GERD-Asthma Axis Defense: Dinner completed by 19:45 (at least 2h 15m before 22:00 sleep). Paneer Bhurji/Platter + Missi Roti + Lauki Soup (~30g P).",
+          rule: "Mandatory: No heavy or fried food. Zero eating after 20:00."
         },
         {
           start: "20:00", end: "21:00", dur: "60m",
-          title: "P1: Proof-of-Work Build Sprint",
+          title: "P1: Light CKA / kubectl Review or Rest (Dec 5–31)",
           tag: "P0 Career", type: "p0",
-          desc: "Tier-3 Bypass high-signal portfolio builder: Python tooling, Agentic AI, custom Antigravity skills.",
-          rule: "Build code only. No tutorial paralysis."
+          desc: "Light kubectl flashcards or rest during the Dec 5–31 CKA sprint. Resumes as Tier-3 Bypass Build Sprint (Python / Agentic AI) in Jan 2027.",
+          rule: "No late-night cognitive strain or tutorial paralysis."
         },
         {
           start: "21:00", end: "21:45", dur: "45m",
@@ -919,7 +912,7 @@
           start: "21:45", end: "22:00", dur: "15m",
           title: "Obsidian 5-min Shutdown & Golden Milk",
           tag: "Wind-down", type: "rest",
-          desc: "Check off completed daily note tasks, lock tomorrow's MIT, sip warm golden haldi milk, and head to bed.",
+          desc: "Check off completed daily note tasks, lock tomorrow's MIT, sip warm golden haldi milk and head to bed.",
           rule: "Screen off at 22:00 for 7.5-8h restorative sleep."
         },
         {
@@ -940,10 +933,10 @@
         },
         {
           start: "08:30", end: "12:30", dur: "4h",
-          title: "Proof-of-Work Sprint (Tier-3 Bypass)",
+          title: "CKA Mock Sprint / Proof-of-Work Flow",
           tag: "P0 Career", type: "p0",
-          desc: "Unbroken 4-hour deep flow state on flagship AI Operations / Agentic Architecture project. This drives top-tier referral hiring.",
-          rule: "Pure creation: commit code, test pipelines, document architecture."
+          desc: "Dec 5–31: Timed CKA mock exams & troubleshooting labs (killer.sh). Jan 2027+: 4-hour deep flow on AI Operations / Agentic Architecture.",
+          rule: "Pure execution: timed labs, commit code, document architecture."
         },
         {
           start: "12:30", end: "14:00", dur: "1.5h",
@@ -953,24 +946,24 @@
           rule: "Full cognitive detachment from technical problems."
         },
         {
-          start: "14:00", end: "18:00", dur: "4h",
+          start: "14:00", end: "17:45", dur: "3h 45m",
           title: "Recreation, Errands & Personal Life",
           tag: "Rest", type: "rest",
           desc: "Social time, family, personal finance maintenance, hobbies.",
           rule: "True rest recharge."
         },
         {
-          start: "18:00", end: "19:30", dur: "1.5h",
-          title: "Physical Movement & 10k Step Target",
+          start: "17:45", end: "19:00", dur: "75m",
+          title: "Anytime Fitness (Ambala) or 10k Step Recovery",
           tag: "Health", type: "health",
-          desc: "Long outdoor walk or workout to hit fat loss weekly steps quota.",
+          desc: "Gym Zone-2 / strength rotation or outdoor walk to sustain weekly deficit.",
           rule: "Podcast or audio enjoyment allowed."
         },
         {
-          start: "19:30", end: "20:00", dur: "30m",
+          start: "19:15", end: "19:45", dur: "30m",
           title: "Strict Early Dinner Curfew",
           tag: "Curfew", type: "curfew",
-          desc: "Light dinner by 7:30 PM preserving the GERD airway barrier.",
+          desc: "Light dinner finished by 19:45 preserving the GERD airway barrier.",
           rule: "Never skip the early curfew on weekends."
         },
         {
@@ -1025,24 +1018,24 @@
           rule: "Non-negotiable weekly reset."
         },
         {
-          start: "18:30", end: "19:30", dur: "60m",
-          title: "Sunday Evening Fitness Walk",
+          start: "18:30", end: "19:15", dur: "45m",
+          title: "Sunday Evening Recovery Walk / Mobility",
           tag: "Health", type: "health",
-          desc: "8,000 steps completion.",
+          desc: "Active recovery walk or mobility session.",
           rule: "Fresh air."
         },
         {
-          start: "19:30", end: "20:00", dur: "30m",
+          start: "19:15", end: "19:45", dur: "30m",
           title: "Early Dinner Curfew",
           tag: "Curfew", type: "curfew",
-          desc: "Light dinner by 7:30 PM.",
+          desc: "Light dinner finished by 19:45.",
           rule: "Pre-workweek digestive ease."
         },
         {
           start: "20:00", end: "22:00", dur: "2h",
           title: "Week Preview & Calm Wind-down",
           tag: "Rest", type: "rest",
-          desc: "Prepare clothes, review Monday morning DSA target, golden milk.",
+          desc: "Prepare gym bag, review Monday morning CKA/DSA target, golden milk.",
           rule: "Early to bed for 7:00 AM Monday launch."
         },
         {
@@ -1349,7 +1342,7 @@
     }
 
     function reblockEmergency() {
-      alert("Emergency Re-block Activated: If a meeting or incident runs over, the golden rule is: DO NOT drop DSA (07:30) or the 19:30 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) is locked to prevent airway inflammation.");
+      alert("Emergency Re-block Activated: If a meeting or incident runs over, the golden rule is: DO NOT drop the 07:30 P0 block (CKA lab in Dec; DSA in Jan+) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) is locked to prevent airway inflammation.");
     }
 
     function showToast(msg) {
