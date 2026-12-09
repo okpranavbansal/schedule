@@ -12,7 +12,7 @@ Live interactive circadian operating system and daily schedule PWA.
 - **Dynamic Live IST Clock & Block Tracker**: Real-time indicator of the current active block and countdown to the next block.
 - **Three Core Operational Modes**:
   - `⚡ Weekday Protocol`: Dec 5–31 P0 CKA Lab Sprint (DSA resumes Jan 2027), Wyzard SRE Deep Work, Anytime Fitness (Ambala) evening training (`17:45–19:00`), early dinner curfew (`19:15–19:45`).
-  - `🚀 Saturday Build Sprint`: 4-hour unbroken flow state on Tier-3 Bypass high-signal portfolio projects.
+  - `🚀 Saturday Build Sprint`: Timed CKA mock exams & troubleshooting labs (`killer.sh`) through Dec 31; resumes Jan 2027+ as 4-hour deep flow on AI Operations / Agentic Architecture.
   - `🔄 Sunday GTD Reset`: Weekly Review (Get Clear, Get Current, Get Creative), LinkedIn progress note and weekly block planning.
 - **Interactive 1-3-5 Priority Planner**: Persisted locally via `localStorage`.
 - **Integrated Focus & Ultradian Timer**: 90m (Ultradian cycle), 50m (Deep focus) and 25m (Pomodoro sprint).

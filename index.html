@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pranav Bansal — Master Daily Schedule & Rhythms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="theme-color" content="#0b0f17">
   <style>
     :root {
       --bg: #0b0f17;
@@ -695,7 +696,7 @@
           <span class="badge">Chronotype: Bear / Solar</span>
         </div>
         <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);" id="full-date-display">
-          Saturday, Dec 5, 2026
+          Loading local date...
         </div>
       </div>
 
@@ -710,7 +711,7 @@
       <div class="hero-grid">
         <div class="hero-metric">
           <span class="label">Local Clock</span>
-          <span class="clock-val" id="live-clock">02:45:00</span>
+          <span class="clock-val" id="live-clock">--:--:--</span>
         </div>
         <div class="hero-metric">
           <span class="label">Current Operational Block</span>
@@ -740,7 +741,7 @@
         <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-dim);">Ultradian Waveforms</span>
       </div>
       <div class="curve-visual">
-        <div class="curve-seg seg-peak" title="07:30–12:30 Peak Analytical">PEAK (CKA & SRE)</div>
+        <div class="curve-seg seg-peak" title="07:30–13:30 Peak Analytical">PEAK (CKA & SRE)</div>
         <div class="curve-seg seg-trough" title="13:30–16:30 Trough">DIP (Shallow)</div>
         <div class="curve-seg seg-rebound" title="16:30–17:45 Secondary Peak">REBOUND</div>
         <div class="curve-seg seg-fitness" title="17:45–19:45 Gym & Curfew">GYM+CURFEW</div>
@@ -884,7 +885,7 @@
           start: "17:45", end: "19:00", dur: "75m",
           title: "Physical Stamina: Anytime Fitness (Ambala)",
           tag: "Health & Gym", type: "health",
-          desc: "4d/week controlled Strength + 20–25m low-impact Zone-2 cardio (incline walk, elliptical or bike); 2–3d/week Zone-2 + mobility/core.",
+          desc: "Split-cardio sandwich: 10m Treadmill incline warm-up -> 5–6 targeted exercises (35–40m) -> 20–25m Cross Trainer & Stationary Cycle -> 5m stretch.",
           rule: "At 100 kg (~170 cm) with asthma, avoid high-impact jumping/running and ice-cold gym water."
         },
         {
@@ -954,9 +955,9 @@
         },
         {
           start: "17:45", end: "19:00", dur: "75m",
-          title: "Anytime Fitness (Ambala) or 10k Step Recovery",
+          title: "Anytime Fitness (Ambala): Boxing, Arms & 3-Machine Zone-2",
           tag: "Health", type: "health",
-          desc: "Gym Zone-2 / strength rotation or outdoor walk to sustain weekly deficit.",
+          desc: "10m Treadmill warm-up -> 6 low-CNS studio/arm/posture exercises -> 20–25m Cross Trainer & Cycle -> AF Recovery/stretch.",
           rule: "Podcast or audio enjoyment allowed."
         },
         {
@@ -983,10 +984,10 @@
       ],
       sunday: [
         {
-          start: "08:00", end: "09:30", dur: "1.5h",
-          title: "Gentle Morning & Spiritual Grounding",
+          start: "07:30", end: "09:30", dur: "2h",
+          title: "Gentle Awakening & Spiritual Grounding",
           tag: "Health", type: "health",
-          desc: "Spiritual routines, warm tea, family breakfast.",
+          desc: "Unrushed awakening, spiritual routines, warm tea, family breakfast.",
           rule: "Zero tech screens."
         },
         {
@@ -1019,10 +1020,10 @@
         },
         {
           start: "18:30", end: "19:15", dur: "45m",
-          title: "Sunday Evening Recovery Walk / Mobility",
+          title: "Sunday Active Recovery: 3-Machine Flush / Mobility",
           tag: "Health", type: "health",
-          desc: "Active recovery walk or mobility session.",
-          rule: "Fresh air."
+          desc: "Anytime Fitness Easy 3-Machine Zone-2 flush + 6 corrective/mobility drills or outdoor recovery walk.",
+          rule: "Fresh air & parasympathetic reset."
         },
         {
           start: "19:15", end: "19:45", dur: "30m",
@@ -1050,7 +1051,8 @@
 
     let currentMode = 'weekday';
     let timerInterval = null;
-    let timerSeconds = 90 * 60;
+    let selectedTimerMins = 90;
+    let timerSeconds = selectedTimerMins * 60;
     let timerRunning = false;
 
     // Initialize
@@ -1139,8 +1141,26 @@
         const remM = remainingMin % 60;
         badgeEl.textContent = `${remH > 0 ? remH + 'h ' : ''}${remM}m until next block`;
       } else {
-        activeEl.textContent = "Unscheduled Window";
-        badgeEl.textContent = "Free buffer";
+        let soonest = null;
+        let minWait = Infinity;
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          const bStart = timeToMinutes(b.start);
+          const wait = bStart >= nowMinutes ? bStart - nowMinutes : (1440 - nowMinutes) + bStart;
+          if (wait < minWait) {
+            minWait = wait;
+            soonest = b;
+          }
+        }
+        if (soonest) {
+          const wH = Math.floor(minWait / 60);
+          const wM = minWait % 60;
+          activeEl.textContent = `Transition Buffer -> Next: ${soonest.title}`;
+          badgeEl.textContent = `${wH > 0 ? wH + 'h ' : ''}${wM}m until next block`;
+        } else {
+          activeEl.textContent = "Transition Buffer";
+          badgeEl.textContent = "Free buffer";
+        }
       }
 
       // Highlight active card
@@ -1150,11 +1170,20 @@
       });
     }
 
+    function safeGetJson(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        return parsed && typeof parsed === 'object' ? parsed : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
     function renderTimeline() {
       const container = document.getElementById('timeline-container');
       container.innerHTML = '';
       const blocks = SCHEDULES[currentMode];
-      const completedBlocks = JSON.parse(localStorage.getItem(`checked_blocks_${currentMode}`) || '{}');
+      const completedBlocks = safeGetJson(`checked_blocks_${currentMode}`, {});
 
       blocks.forEach((block, idx) => {
         const card = document.createElement('div');
@@ -1188,7 +1217,7 @@
     }
 
     function toggleBlockCheck(startKey, btn) {
-      const completed = JSON.parse(localStorage.getItem(`checked_blocks_${currentMode}`) || '{}');
+      const completed = safeGetJson(`checked_blocks_${currentMode}`, {});
       if (completed[startKey]) {
         delete completed[startKey];
         btn.classList.remove('checked');
@@ -1203,9 +1232,15 @@
 
     // 1-3-5 Planner Functions
     function loadTasks() {
-      const data = JSON.parse(localStorage.getItem('user_tasks_135') || '{"big":[""],"medium":["","",""],"small":["","","","",""]}');
+      const fallback = { big: [""], medium: ["", "", ""], small: ["", "", "", "", ""] };
+      const raw = safeGetJson('user_tasks_135', fallback);
+      const data = {
+        big: Array.isArray(raw.big) ? raw.big : fallback.big,
+        medium: Array.isArray(raw.medium) ? raw.medium : fallback.medium,
+        small: Array.isArray(raw.small) ? raw.small : fallback.small
+      };
       renderTaskList('list-big', data.big, 'big', 1, "e.g. Master Mumshad CKA networking scenario");
-      renderTaskList('list-medium', data.medium, 'medium', 3, "e.g. Solve 1 William Fiset DSA graph problem");
+      renderTaskList('list-medium', data.medium, 'medium', 3, "e.g. Complete 1 timed CKA drill or Zone-2 session");
       renderTaskList('list-small', data.small, 'small', 5, "e.g. Log daily weight and sync git repo");
     }
 
@@ -1217,14 +1252,16 @@
         const itemEl = document.createElement('div');
         itemEl.className = 'task-item';
         itemEl.innerHTML = `
-          <input type="text" class="task-input" value="${escapeHtml(val)}" placeholder="${placeholder}" onchange="saveTasks('${type}', ${i}, this.value)">
+          <input type="text" class="task-input" value="${escapeHtml(val)}" placeholder="${escapeHtml(placeholder)}" onchange="saveTasks('${type}', ${i}, this.value)">
         `;
         container.appendChild(itemEl);
       }
     }
 
     function saveTasks(type, idx, value) {
-      const data = JSON.parse(localStorage.getItem('user_tasks_135') || '{"big":[""],"medium":["","",""],"small":["","","","",""]}');
+      const fallback = { big: [""], medium: ["", "", ""], small: ["", "", "", "", ""] };
+      const data = safeGetJson('user_tasks_135', fallback);
+      if (!Array.isArray(data[type])) data[type] = fallback[type].slice();
       data[type][idx] = value;
       localStorage.setItem('user_tasks_135', JSON.stringify(data));
     }
@@ -1238,17 +1275,27 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     // Timer Implementation
     function setTimerDuration(mins) {
-      document.querySelectorAll('.timer-btn').forEach(b => {
-        b.classList.toggle('active', b.textContent.includes(mins + 'm'));
+      document.querySelectorAll('.timer-modes .timer-btn').forEach(b => {
+        b.classList.toggle('active', parseInt(b.textContent, 10) === mins);
       });
+      clearInterval(timerInterval);
+      timerRunning = false;
+      selectedTimerMins = mins;
       timerSeconds = mins * 60;
+      const btn = document.getElementById('timer-start-btn');
+      btn.textContent = "Start Focus";
+      btn.className = "ctrl-btn ctrl-primary";
       updateTimerDisplay();
-      if (timerRunning) toggleTimer();
     }
 
     function updateTimerDisplay() {
@@ -1285,23 +1332,28 @@
     function resetTimer() {
       clearInterval(timerInterval);
       timerRunning = false;
-      document.getElementById('timer-start-btn').textContent = "Start Focus";
-      timerSeconds = 90 * 60;
+      const btn = document.getElementById('timer-start-btn');
+      btn.textContent = "Start Focus";
+      btn.className = "ctrl-btn ctrl-primary";
+      timerSeconds = selectedTimerMins * 60;
       updateTimerDisplay();
     }
 
     // Clipboard & Obsidian Export
     function copyObsidianDailyNote() {
       const blocks = SCHEDULES[currentMode];
-      const today = new Date().toISOString().split('T')[0];
-      const tasks = JSON.parse(localStorage.getItem('user_tasks_135') || '{"big":[],"medium":[],"small":[]}');
+      const fallback = { big: [], medium: [], small: [] };
+      const tasks = safeGetJson('user_tasks_135', fallback);
+      const bigTasks = Array.isArray(tasks.big) ? tasks.big : [];
+      const mediumTasks = Array.isArray(tasks.medium) ? tasks.medium : [];
+      const smallTasks = Array.isArray(tasks.small) ? tasks.small : [];
 
       let md = `## 🎯 Top Priorities (1-3-5 Rule)\n`;
-      md += `### P0 / MIT\n- [ ] ${tasks.big[0] || 'Focus on Core Roadmap Deliverable'}\n\n`;
+      md += `### P0 / MIT\n- [ ] ${bigTasks[0] || 'Focus on Core Roadmap Deliverable'}\n\n`;
       md += `### Medium Tasks\n`;
-      (tasks.medium || []).forEach(t => { if (t) md += `- [ ] ${t}\n`; });
+      mediumTasks.forEach(t => { if (t) md += `- [ ] ${t}\n`; });
       md += `\n### Quick Wins\n`;
-      (tasks.small || []).forEach(t => { if (t) md += `- [ ] ${t}\n`; });
+      smallTasks.forEach(t => { if (t) md += `- [ ] ${t}\n`; });
 
       md += `\n## ⏱️ Daily Schedule (${currentMode.toUpperCase()})\n`;
       blocks.forEach(b => {
@@ -1310,34 +1362,80 @@
 
       md += `\n## 🌙 Daily Review\n- **Wins:** \n- **Adjustments needed:** \n- **Tomorrow's MIT:** \n`;
 
+      if (!navigator.clipboard?.writeText) {
+        showToast("Clipboard API unavailable in this browser context.");
+        return;
+      }
       navigator.clipboard.writeText(md).then(() => {
         showToast("Copied Obsidian Markdown to clipboard!");
+      }).catch(() => {
+        showToast("Clipboard copy blocked; check browser permissions.");
       });
+    }
+
+    function formatLocalYYYYMMDD(d) {
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const dy = String(d.getDate()).padStart(2, '0');
+      return `${yr}${mo}${dy}`;
+    }
+
+    function escapeICalText(str) {
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
     }
 
     function downloadICal() {
       const blocks = SCHEDULES[currentMode];
-      let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Pranav Bansal//Master Schedule//EN\nCALSCALE:GREGORIAN\n";
       const now = new Date();
-      const dateStr = now.toISOString().split('T')[0].replace(/-/g, '');
+      const startDateStr = formatLocalYYYYMMDD(now);
+      const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const nextDateStr = formatLocalYYYYMMDD(nextDay);
+      const dtStamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
-      blocks.forEach(b => {
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Pranav Bansal//Master Schedule//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Kolkata",
+        "BEGIN:STANDARD",
+        "TZOFFSETFROM:+0530",
+        "TZOFFSETTO:+0530",
+        "TZNAME:IST",
+        "DTSTART:19700101T000000",
+        "END:STANDARD",
+        "END:VTIMEZONE"
+      ];
+
+      blocks.forEach((b, idx) => {
         const sTime = b.start.replace(':', '') + '00';
         const eTime = b.end.replace(':', '') + '00';
-        ics += "BEGIN:VEVENT\n";
-        ics += `SUMMARY:${b.title}\n`;
-        ics += `DESCRIPTION:${b.desc} Rule: ${b.rule}\n`;
-        ics += `DTSTART;TZID=Asia/Kolkata:${dateStr}T${sTime}\n`;
-        ics += `DTEND;TZID=Asia/Kolkata:${dateStr}T${eTime}\n`;
-        ics += "END:VEVENT\n";
+        const endDateStr = timeToMinutes(b.end) <= timeToMinutes(b.start) ? nextDateStr : startDateStr;
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:${currentMode}-${startDateStr}-${idx}-${b.start.replace(':', '')}@okpranavbansal.github.io`,
+          `DTSTAMP:${dtStamp}`,
+          `SUMMARY:${escapeICalText(b.title)}`,
+          `DESCRIPTION:${escapeICalText(`${b.desc} Rule: ${b.rule}`)}`,
+          `DTSTART;TZID=Asia/Kolkata:${startDateStr}T${sTime}`,
+          `DTEND;TZID=Asia/Kolkata:${endDateStr}T${eTime}`,
+          "END:VEVENT"
+        );
       });
-      ics += "END:VCALENDAR";
+      lines.push("END:VCALENDAR", "");
 
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const blob = new Blob([lines.join("\r\n")], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
+      link.href = url;
       link.download = `pranav-schedule-${currentMode}.ics`;
       link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast("Downloaded iCal (.ics) file!");
     }
 

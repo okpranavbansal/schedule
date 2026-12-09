@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pranav-schedule-v2';
+const CACHE_NAME = 'pranav-schedule-v5';
 const ASSETS = [
   './',
   './index.html',
