@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
   <title>Pranav Bansal — Master Daily Schedule & Rhythms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,7 +285,7 @@
 
     .curve-visual {
       display: grid;
-      grid-template-columns: 2fr 1fr 2fr 1.5fr 1fr;
+      grid-template-columns: 2fr 1.1fr 0.9fr 1.2fr 1.1fr 1.4fr;
       height: 28px;
       border-radius: 6px;
       overflow: hidden;
@@ -306,6 +307,7 @@
     .seg-trough { background: #7c3aed; }
     .seg-rebound { background: #059669; }
     .seg-fitness { background: #d97706; }
+    .seg-evening { background: #4f46e5; }
     .seg-rest { background: #0891b2; }
 
     /* Timeline Section */
@@ -702,7 +704,7 @@
 
       <div class="title-area">
         <h1>Daily Master Schedule</h1>
-        <p>A precision energy-aligned circadian operating system. Balances Dec 5–31 CKA sprint execution, Deep Engineering Work, whole-food metabolic nutrition and evening strength + Zone-2 gym training.</p>
+        <p>A precision energy-aligned circadian operating system. Balances Dec 5–31 CKA sprint execution, Wyzard SRE deep work, whole-food metabolic nutrition and evening strength + Zone-2 gym training.</p>
       </div>
     </header>
 
@@ -710,7 +712,7 @@
     <div class="hero-card">
       <div class="hero-grid">
         <div class="hero-metric">
-          <span class="label">Local Clock</span>
+          <span class="label">IST Clock</span>
           <span class="clock-val" id="live-clock">--:--:--</span>
         </div>
         <div class="hero-metric">
@@ -745,7 +747,8 @@
         <div class="curve-seg seg-trough" title="13:30–16:30 Trough">DIP (Shallow)</div>
         <div class="curve-seg seg-rebound" title="16:30–17:45 Secondary Peak">REBOUND</div>
         <div class="curve-seg seg-fitness" title="17:45–19:45 Gym & Curfew">GYM+CURFEW</div>
-        <div class="curve-seg seg-rest" title="21:45–07:00 Sleep">REST</div>
+        <div class="curve-seg seg-evening" title="20:00–21:45 Review & Wind-down">EVENING</div>
+        <div class="curve-seg seg-rest" title="22:00–07:00 Sleep">REST</div>
       </div>
     </div>
 
@@ -898,7 +901,7 @@
         {
           start: "20:00", end: "21:00", dur: "60m",
           title: "P1: Light CKA / kubectl Review or Rest (Dec 5–31)",
-          tag: "P0 Career", type: "p0",
+          tag: "P1 Review", type: "deep",
           desc: "Light kubectl flashcards or rest during the Dec 5–31 CKA sprint. Resumes as Tier-3 Bypass Build Sprint (Python / Agentic AI) in Jan 2027.",
           rule: "No late-night cognitive strain or tutorial paralysis."
         },
@@ -917,10 +920,10 @@
           rule: "Screen off at 22:00 for 7.5-8h restorative sleep."
         },
         {
-          start: "22:00", end: "07:00", dur: "9h",
-          title: "Restorative Anabolic Sleep",
+          start: "22:00", end: "07:00", dur: "9h window",
+          title: "Restorative Sleep (7.5–8h Target)",
           tag: "Rest", type: "rest",
-          desc: "Deep recovery, memory consolidation and cellular restoration.",
+          desc: "Deep recovery, memory consolidation and cellular restoration (7.5–8h sleep target inside 9h window).",
           rule: "Dark room, zero notifications."
         }
       ],
@@ -1055,12 +1058,42 @@
     let timerSeconds = selectedTimerMins * 60;
     let timerRunning = false;
 
+    const IST_TIMEZONE = 'Asia/Kolkata';
+    const IST_CLOCK_FMT = new Intl.DateTimeFormat('en-GB', {
+      timeZone: IST_TIMEZONE,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+    const IST_DATE_FMT = new Intl.DateTimeFormat('en-US', {
+      timeZone: IST_TIMEZONE,
+      weekday: 'long',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+    const IST_WEEKDAY_FMT = new Intl.DateTimeFormat('en-US', {
+      timeZone: IST_TIMEZONE,
+      weekday: 'short'
+    });
+
+    function getIstClockParts(date = new Date()) {
+      const parts = Object.fromEntries(
+        IST_CLOCK_FMT.formatToParts(date).map(p => [p.type, p.value])
+      );
+      const h = parts.hour || '00';
+      const m = parts.minute || '00';
+      const s = parts.second || '00';
+      return { h, m, s, minutes: Number(h) * 60 + Number(m) };
+    }
+
     // Initialize
     function init() {
-      // Auto-select mode based on today's day
-      const day = new Date().getDay();
-      if (day === 6) currentMode = 'saturday';
-      else if (day === 0) currentMode = 'sunday';
+      // Auto-select mode based on today's IST day
+      const istDay = IST_WEEKDAY_FMT.format(new Date());
+      if (istDay === 'Sat') currentMode = 'saturday';
+      else if (istDay === 'Sun') currentMode = 'sunday';
       else currentMode = 'weekday';
       
       updateModeButtons();
@@ -1089,16 +1122,12 @@
 
     function updateClock() {
       const now = new Date();
-      const h = String(now.getHours()).padStart(2, '0');
-      const m = String(now.getMinutes()).padStart(2, '0');
-      const s = String(now.getSeconds()).padStart(2, '0');
+      const { h, m, s, minutes: nowMinutes } = getIstClockParts(now);
       document.getElementById('live-clock').textContent = `${h}:${m}:${s}`;
 
-      const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
-      document.getElementById('full-date-display').textContent = now.toLocaleDateString('en-US', options);
+      document.getElementById('full-date-display').textContent = `${IST_DATE_FMT.format(now)} · IST`;
 
-      // Determine active block
-      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      // Determine active block (IST)
       const blocks = SCHEDULES[currentMode];
       let activeBlock = null;
       let nextBlock = null;
@@ -1241,7 +1270,7 @@
       };
       renderTaskList('list-big', data.big, 'big', 1, "e.g. Master Mumshad CKA networking scenario");
       renderTaskList('list-medium', data.medium, 'medium', 3, "e.g. Complete 1 timed CKA drill or Zone-2 session");
-      renderTaskList('list-small', data.small, 'small', 5, "e.g. Log daily weight and sync git repo");
+      renderTaskList('list-small', data.small, 'small', 5, "e.g. Review flashcards and sync git repo");
     }
 
     function renderTaskList(containerId, items, type, count, placeholder) {
@@ -1349,18 +1378,18 @@
       const smallTasks = Array.isArray(tasks.small) ? tasks.small : [];
 
       let md = `## 🎯 Top Priorities (1-3-5 Rule)\n`;
-      md += `### P0 / MIT\n- [ ] ${bigTasks[0] || 'Focus on Core Roadmap Deliverable'}\n\n`;
-      md += `### Medium Tasks\n`;
+      md += `### ⚡ 1 Big Thing (Non-Negotiable MIT)\n- [ ] ${bigTasks[0] || 'Focus on Core Roadmap Deliverable'}\n\n`;
+      md += `### 🔷 3 Medium Tasks (Core Execution)\n`;
       mediumTasks.forEach(t => { if (t) md += `- [ ] ${t}\n`; });
-      md += `\n### Quick Wins\n`;
+      md += `\n### ▫️ 5 Quick Wins (Admin / Triage)\n`;
       smallTasks.forEach(t => { if (t) md += `- [ ] ${t}\n`; });
 
-      md += `\n## ⏱️ Daily Schedule (${currentMode.toUpperCase()})\n`;
+      md += `\n## ⏱️ Today's Circadian Schedule (${currentMode.toUpperCase()})\n`;
       blocks.forEach(b => {
         md += `- [ ] ${b.start} - ${b.end} :: ${b.title} *(${b.tag})*\n`;
       });
 
-      md += `\n## 🌙 Daily Review\n- **Wins:** \n- **Adjustments needed:** \n- **Tomorrow's MIT:** \n`;
+      md += `\n## 📝 Notes & Capture\n-\n\n## 🌙 Daily Review (5-Minute Shutdown)\n- **Wins:** \n- **Adjustments needed:** \n- **Tomorrow's MIT:** \n`;
 
       if (!navigator.clipboard?.writeText) {
         showToast("Clipboard API unavailable in this browser context.");
@@ -1440,7 +1469,7 @@
     }
 
     function reblockEmergency() {
-      alert("Emergency Re-block Activated: If a meeting or incident runs over, the golden rule is: DO NOT drop the 07:30 P0 block (CKA lab in Dec; DSA in Jan+) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) is locked to prevent recovery & sleep.");
+      alert("Emergency Re-block Activated: If a meeting or incident runs over, the golden rule is: DO NOT drop the 07:30 P0 block (CKA lab in Dec; DSA in Jan+) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) is locked to preserve overnight recovery and metabolic rhythm.");
     }
 
     function showToast(msg) {
