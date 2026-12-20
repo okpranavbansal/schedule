@@ -11,6 +11,11 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0b0f17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Schedule">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <style>
     :root {
       --bg: #0b0f17;
@@ -20,8 +25,8 @@
       --border: #233148;
       --border-accent: #374b6e;
       --text-main: #f0f4fc;
-      --text-muted: #8b9bb4;
-      --text-dim: #5c6b84;
+      --text-muted: #93a3bd;
+      --text-dim: #8797b3;
       
       /* Semantic Rhythms */
       --deep-work: #3b82f6;
@@ -53,6 +58,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
     body {
       background: var(--bg);
       background-image: 
@@ -61,15 +70,29 @@
         linear-gradient(180deg, #0b0f17 0%, #0d121c 100%);
       color: var(--text-main);
       font-family: var(--font-body);
-      min-height: 100vh;
+      min-height: 100dvh;
       line-height: 1.5;
-      padding-bottom: 80px;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      overflow-wrap: break-word;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 24px 18px;
+      padding: 20px max(18px, env(safe-area-inset-right, 18px)) 24px max(18px, env(safe-area-inset-left, 18px));
     }
 
     /* Header & Live Clock */
@@ -108,6 +131,26 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
+    }
+
+    .badge-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 12px;
+    }
+
+    @media (pointer: coarse) {
+      .badge-link,
+      .tab-btn,
+      .check-btn,
+      .timer-btn,
+      .ctrl-btn,
+      .action-button {
+        min-height: 44px;
+        min-width: 44px;
+      }
     }
 
     .badge.live {
@@ -220,6 +263,7 @@
     /* Mode Switcher Tabs */
     .nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -229,8 +273,8 @@
     }
 
     .tab-btn {
-      flex: 1;
-      padding: 10px 14px;
+      flex: 1 1 150px;
+      padding: 10px 12px;
       background: transparent;
       border: none;
       border-radius: 8px;
@@ -244,6 +288,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      min-height: 40px;
     }
 
     .tab-btn:hover {
@@ -286,7 +331,7 @@
     .curve-visual {
       display: grid;
       grid-template-columns: 2fr 1.1fr 0.9fr 1.2fr 1.1fr 1.4fr;
-      height: 28px;
+      min-height: 34px;
       border-radius: 6px;
       overflow: hidden;
       gap: 3px;
@@ -296,19 +341,27 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      padding: 6px 4px;
       font-size: 11px;
       font-weight: 600;
       font-family: var(--font-mono);
       color: #ffffff;
-      opacity: 0.9;
     }
 
-    .seg-peak { background: #2563eb; }
-    .seg-trough { background: #7c3aed; }
-    .seg-rebound { background: #059669; }
-    .seg-fitness { background: #d97706; }
-    .seg-evening { background: #4f46e5; }
-    .seg-rest { background: #0891b2; }
+    .seg-peak { background: #1d4ed8; }
+    .seg-trough { background: #6d28d9; }
+    .seg-rebound { background: #047857; }
+    .seg-fitness { background: #b45309; }
+    .seg-evening { background: #4338ca; }
+    .seg-rest { background: #0e7490; }
+
+    @media (max-width: 680px) {
+      .curve-visual {
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 8px;
+      }
+    }
 
     /* Timeline Section */
     .timeline {
@@ -535,8 +588,38 @@
       outline: none;
       color: var(--text-main);
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 16px;
+      min-width: 0;
       flex: 1;
+    }
+
+    .task-cb {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--health);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    dialog {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: min(92vw, 460px);
+      margin: auto;
+    }
+    dialog::backdrop {
+      background: rgba(6, 9, 14, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .site-footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 28px;
     }
 
     .task-input::placeholder {
@@ -696,8 +779,8 @@
           <span class="badge live"><span class="live-dot"></span> IST Sync</span>
           <span class="badge">Canonical v2026.12</span>
           <span class="badge">Chronotype: Bear / Solar</span>
-          <a class="badge" href="../gym/" style="text-decoration:none; color:#10b981;">Gym PWA</a>
-          <a class="badge" href="../diet/" style="text-decoration:none; color:#f59e0b;">Diet Thali</a>
+          <a class="badge badge-link" href="../gym/" style="color:#34d399;">Commando Gym</a>
+          <a class="badge badge-link" href="../diet/" style="color:#fbbf24;">Diet Thali</a>
         </div>
         <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);" id="full-date-display">
           Loading local date...
@@ -710,6 +793,7 @@
       </div>
     </header>
 
+    <main id="main-content">
     <!-- Live Status Card -->
     <div class="hero-card">
       <div class="hero-grid">
@@ -718,7 +802,7 @@
           <span class="clock-val" id="live-clock">--:--:--</span>
         </div>
         <div class="hero-metric">
-          <span class="label">Current Operational Block</span>
+          <span class="label" id="active-block-label">Current Operational Block (Today)</span>
           <span class="status-val" id="current-block-name">Restorative Sleep</span>
           <span class="hero-countdown" id="time-remaining-badge">4h 15m remaining</span>
         </div>
@@ -727,30 +811,30 @@
 
     <!-- Mode Selector -->
     <nav class="nav-tabs" aria-label="Schedule Modes">
-      <button class="tab-btn active" data-mode="weekday" onclick="setMode('weekday')">
-        <span>⚡ Weekday Protocol</span>
+      <button type="button" class="tab-btn active" data-mode="weekday" aria-pressed="true" onclick="setMode('weekday')">
+        <span>⚡ Weekday</span>
       </button>
-      <button class="tab-btn" data-mode="saturday" onclick="setMode('saturday')">
-        <span>🚀 Saturday Build Sprint</span>
+      <button type="button" class="tab-btn" data-mode="saturday" aria-pressed="false" onclick="setMode('saturday')">
+        <span>🚀 Saturday</span>
       </button>
-      <button class="tab-btn" data-mode="sunday" onclick="setMode('sunday')">
-        <span>🔄 Sunday GTD Reset</span>
+      <button type="button" class="tab-btn" data-mode="sunday" aria-pressed="false" onclick="setMode('sunday')">
+        <span>🔄 Sunday</span>
       </button>
     </nav>
 
     <!-- Circadian Rhythm Bar -->
     <div class="curve-card">
       <div class="curve-header">
-        <span class="curve-title">Circadian Energy Mapping</span>
+        <h2 class="curve-title">Circadian Energy Mapping</h2>
         <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-dim);">Ultradian Waveforms</span>
       </div>
       <div class="curve-visual">
-        <div class="curve-seg seg-peak" title="07:30–13:30 Peak Analytical">PEAK (CKA & SRE)</div>
-        <div class="curve-seg seg-trough" title="13:30–16:30 Trough">DIP (Shallow)</div>
-        <div class="curve-seg seg-rebound" title="16:30–17:15 Secondary Peak">REBOUND</div>
-        <div class="curve-seg seg-fitness" title="17:00–19:45 Gym & Curfew">GYM+CURFEW</div>
-        <div class="curve-seg seg-evening" title="20:00–21:45 Review & Wind-down">EVENING</div>
-        <div class="curve-seg seg-rest" title="22:00–07:00 Sleep">REST</div>
+        <div class="curve-seg seg-peak" title="07:00–13:30 Awakening & Peak Analytical">07:00 PEAK</div>
+        <div class="curve-seg seg-trough" title="13:30–16:30 Post-Lunch Dip">13:30 DIP</div>
+        <div class="curve-seg seg-rebound" title="16:30–17:15 Secondary Peak">16:30 REBOUND</div>
+        <div class="curve-seg seg-fitness" title="17:15–19:45 Gym & Curfew">17:15 GYM+CURFEW</div>
+        <div class="curve-seg seg-evening" title="19:45–22:00 Review & Wind-down">19:45 EVENING</div>
+        <div class="curve-seg seg-rest" title="22:00–07:00 Restorative Sleep">22:00 REST</div>
       </div>
     </div>
 
@@ -759,14 +843,14 @@
       <div class="timer-info">
         <span class="timer-display" id="timer-display">90:00</span>
         <div class="timer-modes">
-          <button class="timer-btn active" onclick="setTimerDuration(90)">90m Flow</button>
-          <button class="timer-btn" onclick="setTimerDuration(50)">50m Deep</button>
-          <button class="timer-btn" onclick="setTimerDuration(25)">25m Sprint</button>
+          <button type="button" class="timer-btn active" aria-pressed="true" onclick="setTimerDuration(90)">90m Flow</button>
+          <button type="button" class="timer-btn" aria-pressed="false" onclick="setTimerDuration(50)">50m Deep</button>
+          <button type="button" class="timer-btn" aria-pressed="false" onclick="setTimerDuration(25)">25m Sprint</button>
         </div>
       </div>
       <div class="timer-controls">
-        <button class="ctrl-btn ctrl-primary" id="timer-start-btn" onclick="toggleTimer()">Start Focus</button>
-        <button class="ctrl-btn ctrl-secondary" onclick="resetTimer()">Reset</button>
+        <button type="button" class="ctrl-btn ctrl-primary" id="timer-start-btn" onclick="toggleTimer()">Start Focus</button>
+        <button type="button" class="ctrl-btn ctrl-secondary" onclick="resetTimer()">Reset</button>
       </div>
     </div>
 
@@ -778,8 +862,11 @@
     <!-- 1-3-5 Rule Planner Card -->
     <section class="planner-card">
       <div class="planner-title">
-        <span>🎯 Today's 1-3-5 Priorities</span>
-        <button class="timer-btn" onclick="clearCompletedTasks()" style="font-size: 11px;">Clear Done</button>
+        <h2 style="font-size:inherit; font-weight:inherit;">🎯 Today's 1-3-5 Priorities</h2>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="timer-btn" onclick="clearCompletedTasks()" style="font-size: 11px;">Clear Done</button>
+          <button type="button" class="timer-btn" onclick="openResetTasksDialog()" style="font-size: 11px;">Reset All</button>
+        </div>
       </div>
       <p class="planner-sub">Prevent cognitive overload: 1 non-negotiable MIT, 3 medium objectives, 5 quick wins. Saved locally.</p>
 
@@ -804,20 +891,34 @@
 
     <!-- Action Buttons -->
     <div class="actions-footer">
-      <button class="action-button" onclick="copyObsidianDailyNote()">
+      <button type="button" class="action-button" onclick="copyObsidianDailyNote()">
         <span>📋 Copy for Obsidian Daily Note</span>
       </button>
-      <button class="action-button" onclick="downloadICal()">
+      <button type="button" class="action-button" onclick="downloadICal()">
         <span>📅 Download iCal (.ics)</span>
       </button>
-      <button class="action-button" onclick="reblockEmergency()">
+      <button type="button" class="action-button" onclick="reblockEmergency()">
         <span>⚠️ Re-block Day (Meeting Spillover)</span>
       </button>
     </div>
+    </main>
+
+    <footer class="site-footer">
+      Asia/Kolkata (IST) · Daily blocks auto-reset each IST day
+    </footer>
 
   </div>
 
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <dialog id="infoDialog" aria-labelledby="infoDialogTitle">
+    <h2 id="infoDialogTitle" style="font-family:var(--font-display); font-size:20px; margin-bottom:8px;">Notice</h2>
+    <p id="infoDialogBody" style="font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:16px;"></p>
+    <form method="dialog" style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="submit" value="cancel" id="infoDialogCancel" class="ctrl-btn ctrl-secondary">Cancel</button>
+      <button type="submit" value="confirm" id="infoDialogOk" class="ctrl-btn ctrl-primary">OK</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
   <script>
     // Schedule Data Definition
@@ -888,10 +989,17 @@
         },
         {
           start: "17:45", end: "19:00", dur: "75m",
-          title: "Physical Stamina: Evening Gym (75m std / 17:00–19:00 2h)",
+          title: "Physical Stamina: Evening Gym (75m std / 17:30 90m / 17:00 2h)",
           tag: "Health & Gym", type: "health",
           desc: "10m Treadmill warm-up -> 5 simple strength moves (40–45m) -> 25–50m across Cross Trainer, Stationary Cycle & Rowing Machine -> 5–15m stretch & breathwork.",
           rule: "Keep ~70% in nasal Zone 2, sip room-temp/warm hydration and finish by 19:00."
+        },
+        {
+          start: "19:00", end: "19:15", dur: "15m",
+          title: "Post-Gym Cool-Down & Warm Shower",
+          tag: "Transition", type: "rest",
+          desc: "Commute/transition home, warm or room-temp shower (avoid ice-cold plunge right after lifting) and prep early dinner.",
+          rule: "Reset before the 19:15 dinner window."
         },
         {
           start: "19:15", end: "19:45", dur: "30m",
@@ -901,10 +1009,17 @@
           rule: "Mandatory: No heavy or fried food. Zero eating after 20:00."
         },
         {
+          start: "19:45", end: "20:00", dur: "15m",
+          title: "Post-Dinner Digestive Stroll",
+          tag: "Health", type: "health",
+          desc: "Light 10–15 minute indoor/outdoor walk to aid digestion and flatten post-meal glucose.",
+          rule: "Stay upright; never lie down right after eating."
+        },
+        {
           start: "20:00", end: "21:00", dur: "60m",
           title: "P1: Light CKA / kubectl Review or Rest (Dec 5–31)",
           tag: "P1 Review", type: "deep",
-          desc: "Light kubectl flashcards or rest during the Dec 5–31 CKA sprint. Resumes as Tier-3 Bypass Build Sprint (Python / Agentic AI) in Jan 2027.",
+          desc: "Light kubectl flashcards or rest during the Dec 5–31 CKA sprint (resumes as Tier-3 Bypass Build Sprint in Jan 2027). Take warm haldi milk (~150ml) around 20:30–21:00 (60–90m pre-sleep; skip if late acidity flares).",
           rule: "No late-night cognitive strain or tutorial paralysis."
         },
         {
@@ -916,16 +1031,16 @@
         },
         {
           start: "21:45", end: "22:00", dur: "15m",
-          title: "Obsidian 5-min Shutdown & Golden Milk",
+          title: "Obsidian 5-min Shutdown & Screen Cutoff",
           tag: "Wind-down", type: "rest",
-          desc: "Check off completed daily note tasks, lock tomorrow's MIT, sip warm golden haldi milk and head to bed.",
-          rule: "Screen off at 22:00 for 7.5-8h restorative sleep."
+          desc: "Check off completed daily note tasks, lock tomorrow's MIT and prep for sleep with zero late liquids inside 45m of bed.",
+          rule: "Screen off at 22:00 for 7.5–8.5h restorative sleep."
         },
         {
           start: "22:00", end: "07:00", dur: "9h window",
-          title: "Restorative Sleep (7.5–8h Target)",
+          title: "Restorative Sleep (7.5–8.5h Target)",
           tag: "Rest", type: "rest",
-          desc: "Deep recovery, memory consolidation and cellular restoration (7.5–8h sleep target inside 9h window).",
+          desc: "Deep recovery, memory consolidation and cellular restoration (7.5–8.5h sleep target inside 9h window).",
           rule: "Dark room, zero notifications."
         }
       ],
@@ -966,11 +1081,25 @@
           rule: "Podcast or audio enjoyment allowed."
         },
         {
+          start: "19:00", end: "19:15", dur: "15m",
+          title: "Post-Gym Cool-Down & Warm Shower",
+          tag: "Transition", type: "rest",
+          desc: "Transition home and warm/room-temp shower before early dinner.",
+          rule: "Finish freshening up before 19:15."
+        },
+        {
           start: "19:15", end: "19:45", dur: "30m",
           title: "Strict Early Dinner Curfew",
           tag: "Curfew", type: "curfew",
           desc: "Light dinner finished by 19:45 to preserve overnight digestive comfort.",
           rule: "Never skip the early curfew on weekends."
+        },
+        {
+          start: "19:45", end: "20:00", dur: "15m",
+          title: "Post-Dinner Digestive Stroll",
+          tag: "Health", type: "health",
+          desc: "Relaxed 15-minute walk before evening leisure.",
+          rule: "Stay upright after eating."
         },
         {
           start: "20:00", end: "22:30", dur: "2.5h",
@@ -1031,6 +1160,13 @@
           rule: "Fresh air & parasympathetic reset."
         },
         {
+          start: "19:00", end: "19:15", dur: "15m",
+          title: "Transition & Dinner Prep",
+          tag: "Transition", type: "rest",
+          desc: "Wrap recovery walk/stretch and serve warm evening meal.",
+          rule: "Ready for 19:15 dinner."
+        },
+        {
           start: "19:15", end: "19:45", dur: "30m",
           title: "Early Dinner Curfew",
           tag: "Curfew", type: "curfew",
@@ -1038,27 +1174,37 @@
           rule: "Pre-workweek digestive ease."
         },
         {
+          start: "19:45", end: "20:00", dur: "15m",
+          title: "Post-Dinner Digestive Stroll",
+          tag: "Health", type: "health",
+          desc: "15-minute light walk before prepping Monday gear.",
+          rule: "Gentle digestion."
+        },
+        {
           start: "20:00", end: "22:00", dur: "2h",
           title: "Week Preview & Calm Wind-down",
           tag: "Rest", type: "rest",
-          desc: "Prepare gym bag, review Monday morning CKA/DSA target, golden milk.",
+          desc: "Prepare gym bag, review Monday morning CKA/DSA target, warm haldi milk around 20:30–21:00 (60–90m pre-sleep).",
           rule: "Early to bed for 7:00 AM Monday launch."
         },
         {
           start: "22:00", end: "07:00", dur: "9h",
-          title: "Sleep & Circadian Reset",
+          title: "Sleep & Circadian Reset (Mon 07:00 Launch)",
           tag: "Rest", type: "rest",
-          desc: "Sleep for Monday peak performance.",
+          desc: "Sleep through to Monday 07:00 AM weekday launch for peak performance.",
           rule: "Lights out."
         }
       ]
     };
 
     let currentMode = 'weekday';
+    let todayMode = 'weekday';
     let timerInterval = null;
     let selectedTimerMins = 90;
     let timerSeconds = selectedTimerMins * 60;
     let timerRunning = false;
+    let timerEndTime = null;
+    const SCHEDULE_TIMER_KEY = 'pranav_schedule_timer_v1';
 
     const IST_TIMEZONE = 'Asia/Kolkata';
     const IST_CLOCK_FMT = new Intl.DateTimeFormat('en-GB', {
@@ -1075,6 +1221,12 @@
       month: 'short',
       day: 'numeric'
     });
+    const IST_ISO_FMT = new Intl.DateTimeFormat('en-CA', {
+      timeZone: IST_TIMEZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
     const IST_WEEKDAY_FMT = new Intl.DateTimeFormat('en-US', {
       timeZone: IST_TIMEZONE,
       weekday: 'short'
@@ -1087,20 +1239,64 @@
       const h = parts.hour || '00';
       const m = parts.minute || '00';
       const s = parts.second || '00';
-      return { h, m, s, minutes: Number(h) * 60 + Number(m) };
+      return { h, m, s, minutes: Number(h) * 60 + Number(m), isoDate: IST_ISO_FMT.format(date) };
+    }
+
+    function getTodayMode(date = new Date()) {
+      const istDay = IST_WEEKDAY_FMT.format(date);
+      if (istDay === 'Sat') return 'saturday';
+      if (istDay === 'Sun') return 'sunday';
+      return 'weekday';
+    }
+
+    function playFocusChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.16 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.32);
+        });
+      } catch {}
+    }
+
+    function openInfoDialog(title, body, showCancel = false) {
+      return new Promise((resolve) => {
+        const dlg = document.getElementById('infoDialog');
+        document.getElementById('infoDialogTitle').textContent = title;
+        document.getElementById('infoDialogBody').textContent = body;
+        document.getElementById('infoDialogCancel').hidden = !showCancel;
+        const onClose = () => {
+          dlg.removeEventListener('close', onClose);
+          const val = dlg.returnValue;
+          dlg.returnValue = '';
+          resolve(val === 'confirm');
+        };
+        dlg.addEventListener('close', onClose);
+        dlg.showModal();
+      });
     }
 
     // Initialize
     function init() {
-      // Auto-select mode based on today's IST day
-      const istDay = IST_WEEKDAY_FMT.format(new Date());
-      if (istDay === 'Sat') currentMode = 'saturday';
-      else if (istDay === 'Sun') currentMode = 'sunday';
-      else currentMode = 'weekday';
-      
+      todayMode = getTodayMode();
+      currentMode = todayMode;
+
       updateModeButtons();
       renderTimeline();
       loadTasks();
+      restoreTimer();
       updateClock();
       setInterval(updateClock, 1000);
     }
@@ -1113,7 +1309,9 @@
 
     function updateModeButtons() {
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === currentMode);
+        const active = btn.dataset.mode === currentMode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
@@ -1124,15 +1322,15 @@
 
     function updateClock() {
       const now = new Date();
+      todayMode = getTodayMode(now);
       const { h, m, s, minutes: nowMinutes } = getIstClockParts(now);
       document.getElementById('live-clock').textContent = `${h}:${m}:${s}`;
 
       document.getElementById('full-date-display').textContent = `${IST_DATE_FMT.format(now)} · IST`;
 
-      // Determine active block (IST)
-      const blocks = SCHEDULES[currentMode];
+      // Determine active block strictly against today's actual IST schedule mode
+      const blocks = SCHEDULES[todayMode];
       let activeBlock = null;
-      let nextBlock = null;
 
       for (let i = 0; i < blocks.length; i++) {
         const b = blocks[i];
@@ -1149,17 +1347,20 @@
 
         if (isMatch) {
           activeBlock = b;
-          nextBlock = blocks[(i + 1) % blocks.length];
           break;
         }
       }
 
+      const activeLabelEl = document.getElementById('active-block-label');
       const activeEl = document.getElementById('current-block-name');
       const badgeEl = document.getElementById('time-remaining-badge');
+      activeLabelEl.textContent = currentMode === todayMode
+        ? 'Current Operational Block (Today)'
+        : `Current Operational Block (Today: ${todayMode})`;
 
       if (activeBlock) {
         activeEl.textContent = activeBlock.title;
-        
+
         let remainingMin = 0;
         const bEnd = timeToMinutes(activeBlock.end);
         if (nowMinutes <= bEnd) {
@@ -1167,7 +1368,7 @@
         } else {
           remainingMin = (1440 - nowMinutes) + bEnd;
         }
-        
+
         const remH = Math.floor(remainingMin / 60);
         const remM = remainingMin % 60;
         badgeEl.textContent = `${remH > 0 ? remH + 'h ' : ''}${remM}m until next block`;
@@ -1194,10 +1395,10 @@
         }
       }
 
-      // Highlight active card
+      // Highlight active card only when viewing today's mode
       document.querySelectorAll('.block-card').forEach(card => {
         const cStart = card.dataset.start;
-        card.classList.toggle('is-current', activeBlock && activeBlock.start === cStart);
+        card.classList.toggle('is-current', currentMode === todayMode && activeBlock && activeBlock.start === cStart);
       });
     }
 
@@ -1210,13 +1411,17 @@
       }
     }
 
+    function getCheckedStorageKey() {
+      return `checked_blocks_${getIstClockParts().isoDate}_${currentMode}`;
+    }
+
     function renderTimeline() {
       const container = document.getElementById('timeline-container');
       container.innerHTML = '';
       const blocks = SCHEDULES[currentMode];
-      const completedBlocks = safeGetJson(`checked_blocks_${currentMode}`, {});
+      const completedBlocks = safeGetJson(getCheckedStorageKey(), {});
 
-      blocks.forEach((block, idx) => {
+      blocks.forEach((block) => {
         const card = document.createElement('div');
         const isChecked = !!completedBlocks[block.start];
         card.className = `block-card is-${block.type}`;
@@ -1236,7 +1441,7 @@
             ${block.rule ? `<div class="block-rule">${block.rule}</div>` : ''}
           </div>
           <div class="action-col">
-            <button class="check-btn ${isChecked ? 'checked' : ''}" onclick="toggleBlockCheck('${block.start}', this)" aria-label="Mark completed">
+            <button type="button" class="check-btn ${isChecked ? 'checked' : ''}" onclick="toggleBlockCheck('${block.start}', this)" aria-label="Mark ${escapeHtml(block.title)} completed" aria-pressed="${isChecked ? 'true' : 'false'}">
               ${isChecked ? '✓' : ''}
             </button>
           </div>
@@ -1248,28 +1453,49 @@
     }
 
     function toggleBlockCheck(startKey, btn) {
-      const completed = safeGetJson(`checked_blocks_${currentMode}`, {});
+      const storageKey = getCheckedStorageKey();
+      const completed = safeGetJson(storageKey, {});
       if (completed[startKey]) {
         delete completed[startKey];
         btn.classList.remove('checked');
+        btn.setAttribute('aria-pressed', 'false');
         btn.textContent = '';
       } else {
         completed[startKey] = true;
         btn.classList.add('checked');
+        btn.setAttribute('aria-pressed', 'true');
         btn.textContent = '✓';
       }
-      localStorage.setItem(`checked_blocks_${currentMode}`, JSON.stringify(completed));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(completed));
+      } catch {}
     }
 
-    // 1-3-5 Planner Functions
-    function loadTasks() {
-      const fallback = { big: [""], medium: ["", "", ""], small: ["", "", "", "", ""] };
-      const raw = safeGetJson('user_tasks_135', fallback);
-      const data = {
-        big: Array.isArray(raw.big) ? raw.big : fallback.big,
-        medium: Array.isArray(raw.medium) ? raw.medium : fallback.medium,
-        small: Array.isArray(raw.small) ? raw.small : fallback.small
+    // 1-3-5 Planner Functions (supports legacy string items and { text, done } objects)
+    function normalizeTaskItems(arr, count) {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const entry = Array.isArray(arr) ? arr[i] : '';
+        if (entry && typeof entry === 'object') {
+          out.push({ text: String(entry.text || ''), done: Boolean(entry.done) });
+        } else {
+          out.push({ text: String(entry || ''), done: false });
+        }
+      }
+      return out;
+    }
+
+    function getNormalizedTasks() {
+      const raw = safeGetJson('user_tasks_135', {});
+      return {
+        big: normalizeTaskItems(raw.big, 1),
+        medium: normalizeTaskItems(raw.medium, 3),
+        small: normalizeTaskItems(raw.small, 5)
       };
+    }
+
+    function loadTasks() {
+      const data = getNormalizedTasks();
       renderTaskList('list-big', data.big, 'big', 1, "e.g. Master Mumshad CKA networking scenario");
       renderTaskList('list-medium', data.medium, 'medium', 3, "e.g. Complete 1 timed CKA drill or Zone-2 session");
       renderTaskList('list-small', data.small, 'small', 5, "e.g. Review flashcards and sync git repo");
@@ -1279,27 +1505,62 @@
       const container = document.getElementById(containerId);
       container.innerHTML = '';
       for (let i = 0; i < count; i++) {
-        const val = items[i] || '';
+        const item = items[i] || { text: '', done: false };
+        const inputId = `task-${type}-${i}`;
         const itemEl = document.createElement('div');
         itemEl.className = 'task-item';
         itemEl.innerHTML = `
-          <input type="text" class="task-input" value="${escapeHtml(val)}" placeholder="${escapeHtml(placeholder)}" onchange="saveTasks('${type}', ${i}, this.value)">
+          <input type="checkbox" class="task-cb" ${item.done ? 'checked' : ''} onchange="toggleTaskDone('${type}', ${i}, this.checked, '${inputId}')" aria-label="Mark ${type} priority ${i + 1} done">
+          <label for="${inputId}" class="sr-only">${type} priority ${i + 1}</label>
+          <input id="${inputId}" type="text" class="task-input ${item.done ? 'done' : ''}" value="${escapeHtml(item.text)}" placeholder="${escapeHtml(placeholder)}" oninput="saveTasks('${type}', ${i}, this.value)">
         `;
         container.appendChild(itemEl);
       }
     }
 
     function saveTasks(type, idx, value) {
-      const fallback = { big: [""], medium: ["", "", ""], small: ["", "", "", "", ""] };
-      const data = safeGetJson('user_tasks_135', fallback);
-      if (!Array.isArray(data[type])) data[type] = fallback[type].slice();
-      data[type][idx] = value;
-      localStorage.setItem('user_tasks_135', JSON.stringify(data));
+      const data = getNormalizedTasks();
+      if (!data[type] || !data[type][idx]) return;
+      data[type][idx].text = value;
+      try {
+        localStorage.setItem('user_tasks_135', JSON.stringify(data));
+      } catch {}
+    }
+
+    function toggleTaskDone(type, idx, checked, inputId) {
+      const data = getNormalizedTasks();
+      if (!data[type] || !data[type][idx]) return;
+      data[type][idx].done = checked;
+      document.getElementById(inputId)?.classList.toggle('done', checked);
+      try {
+        localStorage.setItem('user_tasks_135', JSON.stringify(data));
+      } catch {}
     }
 
     function clearCompletedTasks() {
-      if (confirm("Reset all 1-3-5 priority fields for tomorrow?")) {
-        localStorage.removeItem('user_tasks_135');
+      const data = getNormalizedTasks();
+      let removed = 0;
+      ['big', 'medium', 'small'].forEach(group => {
+        data[group] = data[group].map(item => {
+          if (item.done && item.text) {
+            removed++;
+            return { text: '', done: false };
+          }
+          if (item.done) return { text: '', done: false };
+          return item;
+        });
+      });
+      try {
+        localStorage.setItem('user_tasks_135', JSON.stringify(data));
+      } catch {}
+      loadTasks();
+      showToast(removed > 0 ? `Cleared ${removed} completed task(s).` : "Check tasks to clear them, or use Reset All.");
+    }
+
+    async function openResetTasksDialog() {
+      const ok = await openInfoDialog('Reset All 1-3-5 Tasks?', 'Clear all priority fields for tomorrow?', true);
+      if (ok) {
+        try { localStorage.removeItem('user_tasks_135'); } catch {}
         loadTasks();
         showToast("Tasks reset.");
       }
@@ -1314,18 +1575,68 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Timer Implementation
+    // Drift-Free Focus Timer Implementation
+    function saveFocusTimer() {
+      try {
+        localStorage.setItem(SCHEDULE_TIMER_KEY, JSON.stringify({
+          selectedTimerMins,
+          timerSeconds,
+          timerRunning,
+          timerEndTime
+        }));
+      } catch {}
+    }
+
+    function restoreTimer() {
+      const saved = safeGetJson(SCHEDULE_TIMER_KEY, null);
+      if (!saved) {
+        updateTimerDisplay();
+        return;
+      }
+      if (typeof saved.selectedTimerMins === 'number') selectedTimerMins = saved.selectedTimerMins;
+      document.querySelectorAll('.timer-modes .timer-btn').forEach(b => {
+        const active = parseInt(b.textContent, 10) === selectedTimerMins;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (saved.timerRunning && typeof saved.timerEndTime === 'number') {
+        const rem = Math.ceil((saved.timerEndTime - Date.now()) / 1000);
+        if (rem > 0) {
+          timerSeconds = rem;
+          timerEndTime = saved.timerEndTime;
+          timerRunning = true;
+          const btn = document.getElementById('timer-start-btn');
+          btn.textContent = "Pause";
+          btn.className = "ctrl-btn ctrl-secondary";
+          timerInterval = setInterval(tickFocusTimer, 250);
+        } else {
+          resetTimer();
+          return;
+        }
+      } else if (typeof saved.timerSeconds === 'number') {
+        timerSeconds = saved.timerSeconds;
+        if (timerSeconds < selectedTimerMins * 60 && timerSeconds > 0) {
+          document.getElementById('timer-start-btn').textContent = "Resume";
+        }
+      }
+      updateTimerDisplay();
+    }
+
     function setTimerDuration(mins) {
       document.querySelectorAll('.timer-modes .timer-btn').forEach(b => {
-        b.classList.toggle('active', parseInt(b.textContent, 10) === mins);
+        const active = parseInt(b.textContent, 10) === mins;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       clearInterval(timerInterval);
       timerRunning = false;
+      timerEndTime = null;
       selectedTimerMins = mins;
       timerSeconds = mins * 60;
       const btn = document.getElementById('timer-start-btn');
       btn.textContent = "Start Focus";
       btn.className = "ctrl-btn ctrl-primary";
+      saveFocusTimer();
       updateTimerDisplay();
     }
 
@@ -1335,56 +1646,73 @@
       document.getElementById('timer-display').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
     }
 
+    function tickFocusTimer() {
+      if (!timerRunning || !timerEndTime) return;
+      const rem = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+      timerSeconds = rem;
+      updateTimerDisplay();
+      if (rem <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+        timerEndTime = null;
+        const btn = document.getElementById('timer-start-btn');
+        btn.textContent = "Start Focus";
+        btn.className = "ctrl-btn ctrl-primary";
+        saveFocusTimer();
+        playFocusChime();
+        openInfoDialog("Focus Session Complete", "Focus session complete! Take a biological reset break.");
+      }
+    }
+
     function toggleTimer() {
       const btn = document.getElementById('timer-start-btn');
       if (timerRunning) {
         clearInterval(timerInterval);
+        timerInterval = null;
+        if (timerEndTime) timerSeconds = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
         timerRunning = false;
+        timerEndTime = null;
         btn.textContent = "Resume";
         btn.className = "ctrl-btn ctrl-primary";
+        saveFocusTimer();
+        updateTimerDisplay();
       } else {
+        if (timerSeconds <= 0) timerSeconds = selectedTimerMins * 60;
         timerRunning = true;
+        timerEndTime = Date.now() + timerSeconds * 1000;
         btn.textContent = "Pause";
         btn.className = "ctrl-btn ctrl-secondary";
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            updateTimerDisplay();
-          } else {
-            clearInterval(timerInterval);
-            timerRunning = false;
-            btn.textContent = "Start Focus";
-            alert("Focus session complete! Take a biological reset break.");
-          }
-        }, 1000);
+        saveFocusTimer();
+        tickFocusTimer();
+        timerInterval = setInterval(tickFocusTimer, 250);
       }
     }
 
     function resetTimer() {
       clearInterval(timerInterval);
+      timerInterval = null;
       timerRunning = false;
+      timerEndTime = null;
       const btn = document.getElementById('timer-start-btn');
       btn.textContent = "Start Focus";
       btn.className = "ctrl-btn ctrl-primary";
       timerSeconds = selectedTimerMins * 60;
+      saveFocusTimer();
       updateTimerDisplay();
     }
 
     // Clipboard & Obsidian Export
     function copyObsidianDailyNote() {
       const blocks = SCHEDULES[currentMode];
-      const fallback = { big: [], medium: [], small: [] };
-      const tasks = safeGetJson('user_tasks_135', fallback);
-      const bigTasks = Array.isArray(tasks.big) ? tasks.big : [];
-      const mediumTasks = Array.isArray(tasks.medium) ? tasks.medium : [];
-      const smallTasks = Array.isArray(tasks.small) ? tasks.small : [];
+      const tasks = getNormalizedTasks();
 
       let md = `## 🎯 Top Priorities (1-3-5 Rule)\n`;
-      md += `### ⚡ 1 Big Thing (Non-Negotiable MIT)\n- [ ] ${bigTasks[0] || 'Focus on Core Roadmap Deliverable'}\n\n`;
+      md += `### ⚡ 1 Big Thing (Non-Negotiable MIT)\n- [${tasks.big[0]?.done ? 'x' : ' '}] ${tasks.big[0]?.text || 'Focus on Core Roadmap Deliverable'}\n\n`;
       md += `### 🔷 3 Medium Tasks (Core Execution)\n`;
-      mediumTasks.forEach(t => { if (t) md += `- [ ] ${t}\n`; });
+      tasks.medium.forEach(t => { if (t.text) md += `- [${t.done ? 'x' : ' '}] ${t.text}\n`; });
       md += `\n### ▫️ 5 Quick Wins (Admin / Triage)\n`;
-      smallTasks.forEach(t => { if (t) md += `- [ ] ${t}\n`; });
+      tasks.small.forEach(t => { if (t.text) md += `- [${t.done ? 'x' : ' '}] ${t.text}\n`; });
 
       md += `\n## ⏱️ Today's Circadian Schedule (${currentMode.toUpperCase()})\n`;
       blocks.forEach(b => {
@@ -1404,13 +1732,6 @@
       });
     }
 
-    function formatLocalYYYYMMDD(d) {
-      const yr = d.getFullYear();
-      const mo = String(d.getMonth() + 1).padStart(2, '0');
-      const dy = String(d.getDate()).padStart(2, '0');
-      return `${yr}${mo}${dy}`;
-    }
-
     function escapeICalText(str) {
       return String(str)
         .replace(/\\/g, '\\\\')
@@ -1422,9 +1743,11 @@
     function downloadICal() {
       const blocks = SCHEDULES[currentMode];
       const now = new Date();
-      const startDateStr = formatLocalYYYYMMDD(now);
-      const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      const nextDateStr = formatLocalYYYYMMDD(nextDay);
+      const istTodayIso = IST_ISO_FMT.format(now);
+      const [y, m, d] = istTodayIso.split('-').map(Number);
+      const nextUtc = new Date(Date.UTC(y, m - 1, d + 1));
+      const startDateStr = istTodayIso.replace(/-/g, '');
+      const nextDateStr = nextUtc.toISOString().slice(0, 10).replace(/-/g, '');
       const dtStamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
       const lines = [
@@ -1471,7 +1794,10 @@
     }
 
     function reblockEmergency() {
-      alert("Emergency Re-block Activated: If a meeting or incident runs over, the golden rule is: DO NOT drop the 07:30 P0 block (CKA lab in Dec; DSA in Jan+) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) is locked to preserve overnight recovery and metabolic rhythm.");
+      openInfoDialog(
+        "Emergency Re-block Protocol",
+        "If a meeting or incident runs over, DO NOT drop the 07:30 P0 block (CKA lab in Dec; DSA in Jan+) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) stays locked to preserve overnight recovery and metabolic rhythm."
+      );
     }
 
     function showToast(msg) {
@@ -1483,8 +1809,15 @@
 
     window.addEventListener('DOMContentLoaded', init);
     if ('serviceWorker' in navigator) {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!swRefreshing) {
+          swRefreshing = true;
+          window.location.reload();
+        }
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
   </script>
