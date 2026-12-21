@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,7 +8,9 @@
   <title>Pranav Bansal — Master Daily Schedule & Rhythms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0b0f17">
@@ -27,7 +30,7 @@
       --text-main: #f0f4fc;
       --text-muted: #93a3bd;
       --text-dim: #8797b3;
-      
+
       /* Semantic Rhythms */
       --deep-work: #3b82f6;
       --deep-work-glow: rgba(59, 130, 246, 0.25);
@@ -41,11 +44,11 @@
       --chill-glow: rgba(236, 72, 153, 0.25);
       --shallow: #8b5cf6;
       --rest: #06b6d4;
-      
+
       --font-display: 'Fraunces', serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      
+
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -64,7 +67,7 @@
 
     body {
       background: var(--bg);
-      background-image: 
+      background-image:
         radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.08), transparent 40%),
         radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.06), transparent 45%),
         linear-gradient(180deg, #0b0f17 0%, #0d121c 100%);
@@ -142,6 +145,7 @@
     }
 
     @media (pointer: coarse) {
+
       .badge-link,
       .tab-btn,
       .check-btn,
@@ -171,8 +175,17 @@
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
     }
 
     .title-area h1 {
@@ -206,7 +219,10 @@
     .hero-card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
       background: linear-gradient(90deg, var(--deep-work), var(--health), var(--p0-accent));
     }
 
@@ -349,12 +365,29 @@
       color: #ffffff;
     }
 
-    .seg-peak { background: #1d4ed8; }
-    .seg-trough { background: #6d28d9; }
-    .seg-rebound { background: #047857; }
-    .seg-fitness { background: #b45309; }
-    .seg-evening { background: #4338ca; }
-    .seg-rest { background: #0e7490; }
+    .seg-peak {
+      background: #1d4ed8;
+    }
+
+    .seg-trough {
+      background: #6d28d9;
+    }
+
+    .seg-rebound {
+      background: #047857;
+    }
+
+    .seg-fitness {
+      background: #b45309;
+    }
+
+    .seg-evening {
+      background: #4338ca;
+    }
+
+    .seg-rest {
+      background: #0e7490;
+    }
 
     @media (max-width: 680px) {
       .curve-visual {
@@ -472,13 +505,40 @@
       letter-spacing: 0.04em;
     }
 
-    .tag-p0 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .tag-deep { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
-    .tag-curfew { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-    .tag-health { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-    .tag-shallow { background: rgba(139, 92, 246, 0.2); color: #c084fc; }
-    .tag-rest { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
-    .tag-chill { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+    .tag-p0 {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+    }
+
+    .tag-deep {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+    }
+
+    .tag-curfew {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    .tag-health {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+
+    .tag-shallow {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c084fc;
+    }
+
+    .tag-rest {
+      background: rgba(6, 182, 212, 0.2);
+      color: #22d3ee;
+    }
+
+    .tag-chill {
+      background: rgba(236, 72, 153, 0.2);
+      color: #f472b6;
+    }
 
     .block-desc {
       font-size: 13.5px;
@@ -610,10 +670,12 @@
       width: min(92vw, 460px);
       margin: auto;
     }
+
     dialog::backdrop {
       background: rgba(6, 9, 14, 0.78);
       backdrop-filter: blur(4px);
     }
+
     .site-footer {
       text-align: center;
       font-family: var(--font-mono);
@@ -757,7 +819,7 @@
       font-size: 13.5px;
       font-weight: 500;
       border: 1px solid var(--border-accent);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       transition: transform 0.25s ease;
       z-index: 999;
       pointer-events: none;
@@ -768,10 +830,11 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="container">
-    
+
     <!-- Top Header -->
     <header class="header">
       <div class="top-meta">
@@ -789,118 +852,128 @@
 
       <div class="title-area">
         <h1>Daily Master Schedule</h1>
-        <p>A precision energy-aligned circadian operating system. Balances Dec 5–31 CKA sprint execution, Wyzard SRE deep work, whole-food metabolic nutrition and evening strength + Zone-2 gym training.</p>
+        <p>A precision energy-aligned circadian operating system. Balances Dec 5–31 CKA sprint execution, Wyzard SRE
+          deep work, whole-food metabolic nutrition and evening strength + Zone-2 gym training.</p>
       </div>
     </header>
 
     <main id="main-content">
-    <!-- Live Status Card -->
-    <div class="hero-card">
-      <div class="hero-grid">
-        <div class="hero-metric">
-          <span class="label">IST Clock</span>
-          <span class="clock-val" id="live-clock">--:--:--</span>
-        </div>
-        <div class="hero-metric">
-          <span class="label" id="active-block-label">Current Operational Block (Today)</span>
-          <span class="status-val" id="current-block-name">Restorative Sleep</span>
-          <span class="hero-countdown" id="time-remaining-badge">4h 15m remaining</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mode Selector -->
-    <nav class="nav-tabs" aria-label="Schedule Modes">
-      <button type="button" class="tab-btn active" data-mode="weekday" aria-pressed="true" onclick="setMode('weekday')">
-        <span>⚡ Weekday</span>
-      </button>
-      <button type="button" class="tab-btn" data-mode="saturday" aria-pressed="false" onclick="setMode('saturday')">
-        <span>🚀 Saturday</span>
-      </button>
-      <button type="button" class="tab-btn" data-mode="sunday" aria-pressed="false" onclick="setMode('sunday')">
-        <span>🔄 Sunday</span>
-      </button>
-    </nav>
-
-    <!-- Circadian Rhythm Bar -->
-    <div class="curve-card">
-      <div class="curve-header">
-        <h2 class="curve-title">Circadian Energy Mapping</h2>
-        <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-dim);">Ultradian Waveforms</span>
-      </div>
-      <div class="curve-visual">
-        <div class="curve-seg seg-peak" title="07:00–13:30 Awakening & Peak Analytical">07:00 PEAK</div>
-        <div class="curve-seg seg-trough" title="13:30–16:30 Post-Lunch Dip">13:30 DIP</div>
-        <div class="curve-seg seg-rebound" title="16:30–17:15 Secondary Peak">16:30 REBOUND</div>
-        <div class="curve-seg seg-fitness" title="17:15–19:45 Gym & Curfew">17:15 GYM+CURFEW</div>
-        <div class="curve-seg seg-evening" title="19:45–22:00 Review & Wind-down">19:45 EVENING</div>
-        <div class="curve-seg seg-rest" title="22:00–07:00 Restorative Sleep">22:00 REST</div>
-      </div>
-    </div>
-
-    <!-- Focus Timer Dock -->
-    <div class="timer-dock">
-      <div class="timer-info">
-        <span class="timer-display" id="timer-display">90:00</span>
-        <div class="timer-modes">
-          <button type="button" class="timer-btn active" aria-pressed="true" onclick="setTimerDuration(90)">90m Flow</button>
-          <button type="button" class="timer-btn" aria-pressed="false" onclick="setTimerDuration(50)">50m Deep</button>
-          <button type="button" class="timer-btn" aria-pressed="false" onclick="setTimerDuration(25)">25m Sprint</button>
+      <!-- Live Status Card -->
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-metric">
+            <span class="label">IST Clock</span>
+            <span class="clock-val" id="live-clock">--:--:--</span>
+          </div>
+          <div class="hero-metric">
+            <span class="label" id="active-block-label">Current Operational Block (Today)</span>
+            <span class="status-val" id="current-block-name">Restorative Sleep</span>
+            <span class="hero-countdown" id="time-remaining-badge">4h 15m remaining</span>
+          </div>
         </div>
       </div>
-      <div class="timer-controls">
-        <button type="button" class="ctrl-btn ctrl-primary" id="timer-start-btn" onclick="toggleTimer()">Start Focus</button>
-        <button type="button" class="ctrl-btn ctrl-secondary" onclick="resetTimer()">Reset</button>
-      </div>
-    </div>
 
-    <!-- Timeline Blocks -->
-    <section class="timeline" id="timeline-container">
-      <!-- Injected by JavaScript -->
-    </section>
+      <!-- Mode Selector -->
+      <nav class="nav-tabs" aria-label="Schedule Modes">
+        <button type="button" class="tab-btn active" data-mode="weekday" aria-pressed="true"
+          onclick="setMode('weekday')">
+          <span>⚡ Weekday</span>
+        </button>
+        <button type="button" class="tab-btn" data-mode="saturday" aria-pressed="false" onclick="setMode('saturday')">
+          <span>🚀 Saturday</span>
+        </button>
+        <button type="button" class="tab-btn" data-mode="sunday" aria-pressed="false" onclick="setMode('sunday')">
+          <span>🔄 Sunday</span>
+        </button>
+      </nav>
 
-    <!-- 1-3-5 Rule Planner Card -->
-    <section class="planner-card">
-      <div class="planner-title">
-        <h2 style="font-size:inherit; font-weight:inherit;">🎯 Today's 1-3-5 Priorities</h2>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="timer-btn" onclick="clearCompletedTasks()" style="font-size: 11px;">Clear Done</button>
-          <button type="button" class="timer-btn" onclick="openResetTasksDialog()" style="font-size: 11px;">Reset All</button>
+      <!-- Circadian Rhythm Bar -->
+      <div class="curve-card">
+        <div class="curve-header">
+          <h2 class="curve-title">Circadian Energy Mapping</h2>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-dim);">Ultradian
+            Waveforms</span>
+        </div>
+        <div class="curve-visual">
+          <div class="curve-seg seg-peak" title="07:00–13:30 Awakening & Peak Analytical">07:00 PEAK</div>
+          <div class="curve-seg seg-trough" title="13:30–16:30 Post-Lunch Dip">13:30 DIP</div>
+          <div class="curve-seg seg-rebound" title="16:30–17:15 Secondary Peak">16:30 REBOUND</div>
+          <div class="curve-seg seg-fitness" title="17:15–19:45 Gym & Curfew">17:15 GYM+CURFEW</div>
+          <div class="curve-seg seg-evening" title="19:45–22:00 Review & Wind-down">19:45 EVENING</div>
+          <div class="curve-seg seg-rest" title="22:00–07:00 Restorative Sleep">22:00 REST</div>
         </div>
       </div>
-      <p class="planner-sub">Prevent cognitive overload: 1 non-negotiable MIT, 3 medium objectives, 5 quick wins. Saved locally.</p>
 
-      <!-- 1 Big MIT -->
-      <div class="task-group">
-        <div class="task-group-title" style="color: #fbbf24;">⚡ 1 Big Thing (Must Complete)</div>
-        <div class="task-list" id="list-big"></div>
+      <!-- Focus Timer Dock -->
+      <div class="timer-dock">
+        <div class="timer-info">
+          <span class="timer-display" id="timer-display">90:00</span>
+          <div class="timer-modes">
+            <button type="button" class="timer-btn active" aria-pressed="true" onclick="setTimerDuration(90)">90m
+              Flow</button>
+            <button type="button" class="timer-btn" aria-pressed="false" onclick="setTimerDuration(50)">50m
+              Deep</button>
+            <button type="button" class="timer-btn" aria-pressed="false" onclick="setTimerDuration(25)">25m
+              Sprint</button>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="ctrl-btn ctrl-primary" id="timer-start-btn" onclick="toggleTimer()">Start
+            Focus</button>
+          <button type="button" class="ctrl-btn ctrl-secondary" onclick="resetTimer()">Reset</button>
+        </div>
       </div>
 
-      <!-- 3 Medium -->
-      <div class="task-group">
-        <div class="task-group-title" style="color: #60a5fa;">🔷 3 Medium Tasks (Core Work)</div>
-        <div class="task-list" id="list-medium"></div>
-      </div>
+      <!-- Timeline Blocks -->
+      <section class="timeline" id="timeline-container">
+        <!-- Injected by JavaScript -->
+      </section>
 
-      <!-- 5 Small -->
-      <div class="task-group">
-        <div class="task-group-title" style="color: #94a3b8;">▫️ 5 Small Wins (Quick Admin)</div>
-        <div class="task-list" id="list-small"></div>
-      </div>
-    </section>
+      <!-- 1-3-5 Rule Planner Card -->
+      <section class="planner-card">
+        <div class="planner-title">
+          <h2 style="font-size:inherit; font-weight:inherit;">🎯 Today's 1-3-5 Priorities</h2>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="timer-btn" onclick="clearCompletedTasks()" style="font-size: 11px;">Clear
+              Done</button>
+            <button type="button" class="timer-btn" onclick="openResetTasksDialog()" style="font-size: 11px;">Reset
+              All</button>
+          </div>
+        </div>
+        <p class="planner-sub">Prevent cognitive overload: 1 non-negotiable MIT, 3 medium objectives, 5 quick wins.
+          Saved locally.</p>
 
-    <!-- Action Buttons -->
-    <div class="actions-footer">
-      <button type="button" class="action-button" onclick="copyObsidianDailyNote()">
-        <span>📋 Copy for Obsidian Daily Note</span>
-      </button>
-      <button type="button" class="action-button" onclick="downloadICal()">
-        <span>📅 Download iCal (.ics)</span>
-      </button>
-      <button type="button" class="action-button" onclick="reblockEmergency()">
-        <span>⚠️ Re-block Day (Meeting Spillover)</span>
-      </button>
-    </div>
+        <!-- 1 Big MIT -->
+        <div class="task-group">
+          <div class="task-group-title" style="color: #fbbf24;">⚡ 1 Big Thing (Must Complete)</div>
+          <div class="task-list" id="list-big"></div>
+        </div>
+
+        <!-- 3 Medium -->
+        <div class="task-group">
+          <div class="task-group-title" style="color: #60a5fa;">🔷 3 Medium Tasks (Core Work)</div>
+          <div class="task-list" id="list-medium"></div>
+        </div>
+
+        <!-- 5 Small -->
+        <div class="task-group">
+          <div class="task-group-title" style="color: #94a3b8;">▫️ 5 Small Wins (Quick Admin)</div>
+          <div class="task-list" id="list-small"></div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="actions-footer">
+        <button type="button" class="action-button" onclick="copyObsidianDailyNote()">
+          <span>📋 Copy for Obsidian Daily Note</span>
+        </button>
+        <button type="button" class="action-button" onclick="downloadICal()">
+          <span>📅 Download iCal (.ics)</span>
+        </button>
+        <button type="button" class="action-button" onclick="reblockEmergency()">
+          <span>⚠️ Re-block Day (Meeting Spillover)</span>
+        </button>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -991,7 +1064,7 @@
           start: "17:45", end: "19:00", dur: "75m",
           title: "Physical Stamina: Evening Gym (75m std / 17:30 90m / 17:00 2h)",
           tag: "Health & Gym", type: "health",
-          desc: "10m Treadmill warm-up -> 5 simple strength moves (40–45m) -> 25–50m across Cross Trainer, Stationary Cycle & Rowing Machine -> 5–15m stretch & breathwork.",
+          desc: "10m Treadmill warm-up -> 5 simple strength moves (40–45m) -> 20–50m progressively across Cross Trainer, Stationary Cycle & optional Rower (skip Rower Wed/Fri) -> 5–15m stretch & breathwork.",
           rule: "Keep ~70% in nasal Zone 2, sip room-temp/warm hydration and finish by 19:00."
         },
         {
@@ -1075,9 +1148,9 @@
         },
         {
           start: "17:00", end: "19:00", dur: "2h",
-          title: "Evening Gym: Commando Conditioning, Boxing & 4-Machine Cardio",
+          title: "Evening Gym: Boxing OR 4x4, Grip, Arms & Zone 2",
           tag: "Health", type: "health",
-          desc: "10m Treadmill warm-up -> 5 simple strength/boxing/grip/arm moves -> 50m Cross Trainer, Cycle & Rowing Machine (or Norwegian 4x4) -> stretch & recovery.",
+          desc: "10m Treadmill warm-up -> Option A (Heavy Bag Boxing + Grip/Arms + 25–35m Zone 2) OR Option B (Wks 5+: 40m Norwegian 4x4 + Grip/Arms) -> stretch & recovery.",
           rule: "Podcast or audio enjoyment allowed."
         },
         {
@@ -1154,9 +1227,9 @@
         },
         {
           start: "18:00", end: "19:00", dur: "60m",
-          title: "Sunday Optional Rest OR Active Recovery Flush",
+          title: "Sunday Rest Day First (Optional Active Flush)",
           tag: "Health", type: "health",
-          desc: "Take completely off if tired/sore, OR do 30–60m easy nasal walk/cycle + full stretch & diaphragmatic breathwork.",
+          desc: "Default to complete rest if tired/sore (6d training is complete), OR do 20–30m easy nasal walk/cycle + 5 mobility moves & 5m diaphragmatic breathwork.",
           rule: "Fresh air & parasympathetic reset."
         },
         {
@@ -1268,7 +1341,7 @@
           osc.start(now + i * 0.16);
           osc.stop(now + i * 0.16 + 0.32);
         });
-      } catch {}
+      } catch { }
     }
 
     function openInfoDialog(title, body, showCancel = false) {
@@ -1468,7 +1541,7 @@
       }
       try {
         localStorage.setItem(storageKey, JSON.stringify(completed));
-      } catch {}
+      } catch { }
     }
 
     // 1-3-5 Planner Functions (supports legacy string items and { text, done } objects)
@@ -1524,7 +1597,7 @@
       data[type][idx].text = value;
       try {
         localStorage.setItem('user_tasks_135', JSON.stringify(data));
-      } catch {}
+      } catch { }
     }
 
     function toggleTaskDone(type, idx, checked, inputId) {
@@ -1534,7 +1607,7 @@
       document.getElementById(inputId)?.classList.toggle('done', checked);
       try {
         localStorage.setItem('user_tasks_135', JSON.stringify(data));
-      } catch {}
+      } catch { }
     }
 
     function clearCompletedTasks() {
@@ -1552,7 +1625,7 @@
       });
       try {
         localStorage.setItem('user_tasks_135', JSON.stringify(data));
-      } catch {}
+      } catch { }
       loadTasks();
       showToast(removed > 0 ? `Cleared ${removed} completed task(s).` : "Check tasks to clear them, or use Reset All.");
     }
@@ -1560,7 +1633,7 @@
     async function openResetTasksDialog() {
       const ok = await openInfoDialog('Reset All 1-3-5 Tasks?', 'Clear all priority fields for tomorrow?', true);
       if (ok) {
-        try { localStorage.removeItem('user_tasks_135'); } catch {}
+        try { localStorage.removeItem('user_tasks_135'); } catch { }
         loadTasks();
         showToast("Tasks reset.");
       }
@@ -1584,7 +1657,7 @@
           timerRunning,
           timerEndTime
         }));
-      } catch {}
+      } catch { }
     }
 
     function restoreTimer() {
@@ -1643,7 +1716,7 @@
     function updateTimerDisplay() {
       const m = Math.floor(timerSeconds / 60);
       const s = timerSeconds % 60;
-      document.getElementById('timer-display').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function tickFocusTimer() {
@@ -1817,9 +1890,10 @@
         }
       });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => { });
       });
     }
   </script>
 </body>
+
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pranav-schedule-v12';
+const CACHE_NAME = 'pranav-schedule-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
-      .catch(() => {})
+      .catch(() => { })
   );
   self.skipWaiting();
 });
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (e) => {
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => { });
           }
           return response;
         })
