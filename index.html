@@ -852,8 +852,8 @@
 
       <div class="title-area">
         <h1>Daily Master Schedule</h1>
-        <p>A precision energy-aligned circadian operating system. Balances Dec 5–31 CKA sprint execution, Wyzard SRE
-          deep work, whole-food metabolic nutrition and evening strength + Zone-2 gym training.</p>
+        <p>A health-first circadian operating system. Prioritizes fat loss, sleep &amp; evening gym alongside calm
+          un-rushed CKA mastery (voucher valid to 2027-12-04) and Wyzard SRE deep work.</p>
       </div>
     </header>
 
@@ -964,8 +964,8 @@
 
       <!-- Action Buttons -->
       <div class="actions-footer">
-        <button type="button" class="action-button" onclick="copyObsidianDailyNote()">
-          <span>📋 Copy for Obsidian Daily Note</span>
+        <button type="button" class="action-button" onclick="copyDailyChecklist()">
+          <span>📋 Copy Daily Checklist (Markdown)</span>
         </button>
         <button type="button" class="action-button" onclick="downloadICal()">
           <span>📅 Download iCal (.ics)</span>
@@ -1006,10 +1006,10 @@
         },
         {
           start: "07:30", end: "09:00", dur: "90m",
-          title: "P0: CKA Lab Sprint (Dec 5–31) + Breakfast",
+          title: "P0: Calm CKA Labs (Now) / Python DSA (Post-CKA) + Breakfast",
           tag: "P0 Career", type: "p0",
-          desc: "Combined 90m morning CKA lab block (Dec 5–31: Mumshad + killer.sh + Gateway API). Jan 1+: 45m Python DSA (NeetCode 150) + 45m Systems/Feynman recall. High-protein breakfast (Paneer Cheela / Daliya Bowl ~25g P).",
-          rule: "Rule: 10-minute Feynman active recall test. No passive video watching."
+          desc: "One calm 60–90m morning CKA lab (Mumshad + killer.sh + Gateway API; book exam only at 75%+ on 2 mocks — voucher valid to 2027-12-04). Post-CKA: 45m Python DSA (NeetCode 150) + 45m Systems/Feynman recall. High-protein breakfast.",
+          rule: "Rule: Shravana -> Manana -> Nididhyasana (10-min Feynman recall cold). No cramming."
         },
         {
           start: "09:00", end: "11:30", dur: "2.5h",
@@ -1090,10 +1090,10 @@
         },
         {
           start: "20:00", end: "21:00", dur: "60m",
-          title: "P1: Light CKA / kubectl Review or Rest (Dec 5–31)",
+          title: "P1: Light CKA / kubectl Review or Rest (Post-CKA: Rotation)",
           tag: "P1 Review", type: "deep",
-          desc: "Dec 5–31: light kubectl flashcards or rest. Jan 1+: Mon/Wed Defense & Mocks, Tue/Thu AI-SRE Build, Fri Spaced-Repetition Retry. Take warm haldi milk (~150ml) around 20:30–21:00 (60–90m pre-sleep; skip if late acidity flares).",
-          rule: "No late-night cognitive strain or tutorial paralysis."
+          desc: "Now: light kubectl flashcards or deliberate rest. Post-CKA: Mon/Wed Defense & Mocks, Tue/Thu AI-SRE Build, Fri Spaced-Repetition Retry. Optional warm haldi milk (~150ml) around 20:30–21:00 (60–90m pre-sleep; skip if late acidity flares).",
+          rule: "Hard stop by 21:45 — zero midnight studying or planning (protect sleep & fat loss)."
         },
         {
           start: "21:00", end: "21:45", dur: "45m",
@@ -1106,7 +1106,7 @@
           start: "21:45", end: "22:00", dur: "15m",
           title: "Obsidian 5-min Shutdown & Screen Cutoff",
           tag: "Wind-down", type: "rest",
-          desc: "Check off completed daily note tasks, lock tomorrow's MIT and prep for sleep with zero late liquids inside 45m of bed.",
+          desc: "Check off completed checklist tasks, lock tomorrow's MIT and prep for sleep with zero late liquids inside 45m of bed.",
           rule: "Screen off at 22:00 for 7.5–8.5h restorative sleep."
         },
         {
@@ -1129,7 +1129,7 @@
           start: "08:30", end: "12:30", dur: "4h",
           title: "CKA Mock Sprint / Proof-of-Work Flow",
           tag: "P0 Career", type: "p0",
-          desc: "Dec 5–31: Timed CKA mock exams & Gateway API / troubleshooting labs (killer.sh). Jan 2027+: 90m timed DSA/scripting + 90m System Design/NALSD/mock loop + 60m AI-SRE proof repo.",
+          desc: "Now: 1 calm timed CKA mock (killer.sh) + full review (no Dec 31 rush — book at 75%+). Post-CKA: 90m timed DSA/scripting + 60–90m System Design/NALSD/mock loop + 60m AI-SRE proof repo.",
           rule: "Pure execution: timed labs, commit code, document architecture."
         },
         {
@@ -1775,8 +1775,8 @@
       updateTimerDisplay();
     }
 
-    // Clipboard & Obsidian Export
-    function copyObsidianDailyNote() {
+    // Clipboard & Markdown Export
+    function copyDailyChecklist() {
       const blocks = SCHEDULES[currentMode];
       const tasks = getNormalizedTasks();
 
@@ -1799,7 +1799,7 @@
         return;
       }
       navigator.clipboard.writeText(md).then(() => {
-        showToast("Copied Obsidian Markdown to clipboard!");
+        showToast("Copied daily Markdown checklist to clipboard!");
       }).catch(() => {
         showToast("Clipboard copy blocked; check browser permissions.");
       });
@@ -1869,7 +1869,7 @@
     function reblockEmergency() {
       openInfoDialog(
         "Emergency Re-block Protocol",
-        "If a meeting or incident runs over, DO NOT drop the 07:30 P0 block (CKA lab in Dec; DSA in Jan+) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) stays locked to preserve overnight recovery and metabolic rhythm."
+        "If a meeting or incident runs over, DO NOT drop the 07:30 P0 block (CKA lab now; DSA post-CKA) or the 19:15–19:45 Dinner Curfew. Compress the 14:30 shallow block and 16:30 admin block first. Sleep time (22:00) stays locked to preserve overnight recovery and metabolic rhythm."
       );
     }
 
